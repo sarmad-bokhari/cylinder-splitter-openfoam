@@ -1,0 +1,47 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  OpenFOAM v1912 | cylinder-splitter-openfoam
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version 2.0;
+    format ascii;
+    class dictionary;
+    object controlDict;
+}
+
+application     pimpleFoam;
+startFrom       startTime;
+startTime       0;
+stopAt          endTime;
+endTime         130;    // run_case.sh runs 0-80 (develop), then 80-130 (record)
+deltaT          0.005;
+adjustTimeStep  yes;
+maxCo           1.0;
+maxDeltaT       0.02;
+writeControl    adjustableRunTime;
+writeInterval   0.2;
+writeFormat     ascii;
+writePrecision  8;
+runTimeModifiable no;
+
+functions
+{
+    forceCoeffs
+    {
+        type            forceCoeffs;
+        libs            ("libforces.so");
+        writeControl    timeStep;
+        writeInterval   1;
+        patches         (cylinder);
+        rho             rhoInf;
+        rhoInf          1;
+        log             false;
+        liftDir         (0 1 0);
+        dragDir         (1 0 0);
+        CofR            (0 0 0);
+        pitchAxis       (0 0 1);
+        magUInf         1;
+        lRef            1;       // D
+        Aref            0.1;     // D x span (mesh is 0.1 thick)
+    }
+}

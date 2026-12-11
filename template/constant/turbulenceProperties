@@ -1,0 +1,12 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  OpenFOAM v1912 | cylinder-splitter-openfoam
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version 2.0;
+    format ascii;
+    class dictionary;
+    object turbulenceProperties;
+}
+
+simulationType laminar;
